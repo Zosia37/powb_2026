@@ -98,6 +98,25 @@ process unique {
         """
 }
 
+process tree {
+    container "${projectDir}/images/powb-python.sif"
+    
+    input:
+        mlst: Path
+        seqs: Path
+        
+    output:
+        record( tree: file("tree.nwk"), vis: file("tree.png") )
+    
+    script:
+        """tree.py \
+           --mlst ${mlst} \
+           --seqs ${seqs} \
+           --outtree tree.nwk \
+           --outvis tree.png
+        """
+}
+
 workflow {
     main:
         def cols = 'qseqid qlen sseqid length qcovs pident evalue sseq'
@@ -128,13 +147,15 @@ workflow {
         
         unique_ch = unique(merge_ch)
         
+        tree_ch = tree( merge_ch, unique_ch)
+        
         publish:
-            merged = merge_ch
-            unique = unique_ch
+            tree_nwk = tree_ch.map { rec -> rec.tree }
+            tree_vis = tree_ch.map { rec -> rec.vis }
 }
 
 output {
-    merged {path '.'}
-    unique {path '.'}
+    tree_nwk { path '.' }
+    tree_vis { path '.' }
 }
 
