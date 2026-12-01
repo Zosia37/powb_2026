@@ -29,11 +29,13 @@ process filtres {
         record( asmid: String, blout: Path )
     
     output:
-        file("filter_${asmid}.tsv")
+        record( asmid: asmid, fout: file("filter_${asmid}.tsv") )
     
     script:
         """filter.py                       \
+           --asmid   ${asmid}              \
            --qcovs   ${qcovs}              \
+           --eqlen                         \
            --cols   "${cols}"              \
            --input   $blout                \
            --output  filter_${asmid}.tsv
@@ -62,7 +64,7 @@ process mergeres {
 }
 
 process mlst {
-    container "{projectDir}/images/powb-python.sif"
+    container "${projectDir}/images/powb-python.sif"
     
     input:
         allelesdb: Path
@@ -72,12 +74,28 @@ process mlst {
     output:
         record( asmid: asmid, mlout: file("mlst_${asmid}.tsv"))
     script:
-        """ mlst.py --asmid ${asmid} \
-                    --allelesdb ${allelesdb} \
-                    --mlstdb ${mlstdb} \
-                    --alleles $fout
-                    --output mlst_${asmid}.tsv
-         """
+        """mlst.py                         \
+           --asmid     ${asmid}            \
+           --allelesdb ${allelesdb}        \
+           --mlstdb    ${mlstdb}           \
+           --alleles   ${fout}             \
+           --output    mlst_${asmid}.tsv
+        """
+}
+
+process unique {
+    container "${projectDir}/images/powb-python.sif"
+    
+    input:
+        merged: Path
+    output:
+        file("unique.fna")
+    
+    script:
+        """unique.py \
+           --input ${merged} \
+           --output unique.fna
+        """
 }
 
 workflow {
@@ -106,6 +124,17 @@ workflow {
         fout_ch  = filtres(col_ch, cov_ch, blout_ch)
         mlout_ch = mlst(alleles_ch, mlstdb_ch, fout_ch)
         
-        merge_ch = mergeres( mlout_ch.collect().map{ it -> it.toList() } )
+        merge_ch = mergeres( mlout_ch.map { rec -> rec.mlout }.collect() )
+        
+        unique_ch = unique(merge_ch)
+        
+        publish:
+            merged = merge_ch
+            unique = unique_ch
+}
+
+output {
+    merged {path '.'}
+    unique {path '.'}
 }
 
