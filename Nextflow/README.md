@@ -80,16 +80,17 @@ Wszystkie polecenia wykonuj w folderze `Nextflow/`.
 3. Uruchom potok:
 
    ```bash
-   nextflow run main.nf
+   nextflow run main.nf -resume -output-dir output
    ```
+
+   - `-resume` – ponowne uruchomienie korzysta z wyników zapisanych w `work/` i wykonuje tylko te zadania, które się zmieniły,
+   - `-output-dir output` – pliki końcowe są publikowane (kopiowane, `workflow.output.mode = 'copy'`) do folderu `output/`.
 
    Domyślnie analizowany jest zbiór `genomes_all`. Parametry można nadpisać z linii poleceń, np. dla genomów testowych:
 
    ```bash
-   nextflow run main.nf --genomesDir genomes_test
+   nextflow run main.nf -resume -output-dir output --genomesDir genomes_test
    ```
-
-   Ponowne uruchomienie z `-resume` korzysta z wyników zapisanych w `work/`.
 
 ### Parametry (`nextflow.config`)
 
@@ -108,6 +109,24 @@ Profil `standard` używa lokalnego executora z 30 rdzeniami (`executor.cpus = 30
 - `output/tree.nwk` – drzewo NJ w formacie Newick,
 - `output/tree.png` – wizualizacja drzewa z wykresem słupkowym liczby genomów w każdym ST,
 - `reports/report.html` i `reports/timeline.html` – raport wykonania i oś czasu Nextflow.
+
+### Drzewo MLST dla 100 genomów (`genomes_all`)
+
+![Drzewo NJ typów sekwencyjnych (ST) z wykresem liczby genomów](output/tree.png)
+
+**Rycina 1.** Drzewo filogenetyczne typów sekwencyjnych (ST) *S. aureus* skonstruowane metodą przyłączania sąsiada (NJ) na podstawie połączonych sekwencji 7 loci MLST, dla 100 genomów z folderu `genomes_all`.
+
+- **Lewy panel:** drzewo NJ dla 9 oznaczonych ST (ST-1, ST-5, ST-8, ST-22, ST-30, ST-45, ST-59, ST-239, ST-398). Zielone liczby nad gałęziami to ich długości (odległość ewolucyjna, czyli odsetek różniących się pozycji), a oś pod drzewem pokazuje skalę odległości. Genomy z `ST = -1` (bez jednoznacznego przypisania) są pominięte.
+- **Prawy panel:** wykres słupkowy z liczbą genomów należących do każdego ST. Najliczniejsze są ST-8 i ST-22, a za nimi ST-5. ST-45, ST-239 i ST-30 reprezentuje tylko kilka genomów.
+- **Interpretacja:** blisko spokrewnione ST łączą się w grupy, np. ST-8 z ST-239 i ST-1 z ST-5. Odległości są bardzo małe (< 0,01), bo loci MLST to silnie konserwatywne fragmenty genów metabolizmu podstawowego.
+
+Drzewo w formacie Newick (`output/tree.nwk`):
+
+```text
+((ST-30:0.00252,(((ST-1:0.00204,ST-5:0.00141)Inner2:0.00122,(ST-239:0.00076,ST-8:0.00018)Inner1:0.00191)Inner3:0.00084,ST-22:0.00481)Inner4:0.00234)Inner6:0.00015,(ST-398:0.00333,ST-59:0.00451)Inner5:0.00093,ST-45:0.00252)Inner7:0.00000;
+```
+
+Wynik jest zgodny z wynikiem wzorcowym z prezentacji do zadania (slajd 14, `genomes_mlst`): ten sam zestaw ST, ta sama topologia drzewa i podobne liczebności.
 
 Pomoc dla skryptów jest dostępna przez opcję `--help`, np.:
 
