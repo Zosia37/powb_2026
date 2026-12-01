@@ -28,8 +28,8 @@ Potoki wykonują typowanie MLST (*multilocus sequence typing*) genomów *Staphyl
 
 Szczegółowy opis każdego potoku (etapy, struktura folderów, uruchomienie, wyniki) jest w osobnych plikach:
 
-- 👉 [Snakemake/README.md](Snakemake/README.md)
-- 👉 [Nextflow/README.md](Nextflow/README.md)
+- [Snakemake/README.md](Snakemake/README.md)
+- [Nextflow/README.md](Nextflow/README.md)
 
 ## Porównanie obu potoków
 
