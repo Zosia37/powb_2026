@@ -48,21 +48,3 @@ conda env create -f envs/powb-next.yml
 conda activate powb-next
 nextflow run main.nf -resume -output-dir output
 ```
-
-## Wyniki
-
-Na obu rycinach po lewej jest drzewo NJ typów sekwencyjnych. Zielone liczby to długości gałęzi, czyli odległości ewolucyjne. Po prawej jest wykres słupkowy z liczbą genomów należących do każdego ST.
-
-### Snakemake – 349 genomów (Gordon i wsp., 2017)
-
-![Drzewo MLST – Snakemake](Snakemake/output/tree.png)
-
-**Rycina 1.** 8 typów sekwencyjnych. Zdecydowanie najliczniejszy jest ST-8 (204 genomy), a za nim ST-22 (57) i ST-228 (50). ST-8 grupuje się z ST-2021, co jest zgodne z ich przynależnością do kompleksu klonalnego CC8. Pełne omówienie i porównanie z publikacją jest w [Snakemake/README.md](Snakemake/README.md).
-
-### Nextflow – 100 genomów (`genomes_all`)
-
-![Drzewo MLST – Nextflow](Nextflow/output/tree.png)
-
-**Rycina 2.** 9 typów sekwencyjnych. Najliczniejsze są ST-8 i ST-22, a za nimi ST-5. ST-8 grupuje się z ST-239, a ST-1 z ST-5. Wynik jest zgodny z wynikiem wzorcowym z prezentacji do zadania.
-
-Na obu drzewach odległości są bardzo małe (< 0,01), bo loci MLST to silnie konserwatywne fragmenty genów metabolizmu podstawowego.
