@@ -31,19 +31,6 @@ Szczegółowy opis każdego potoku (etapy, struktura folderów, uruchomienie, wy
 - [Snakemake/README.md](Snakemake/README.md)
 - [Nextflow/README.md](Nextflow/README.md)
 
-## Porównanie obu potoków
-
-| | Snakemake | Nextflow |
-| --- | --- | --- |
-| Plik potoku | `Snakefile` + `config.yml` | `main.nf` + `nextflow.config` |
-| Skrypty | `scripts/` | `bin/` |
-| Środowisko uruchomieniowe | Conda (`--use-conda`, `envs/*.yml`) | Apptainer (`images/*.sif`, budowane z `envs/*.yml`) |
-| Wyszukiwanie BLAST | osobno dla każdej pary genom × locus (7 plików `queries/*.fna`) | jeden plik `queries.fna` z 7 loci na każdy genom |
-| Łączenie wyników | osobne reguły `merge_flt` i `merge_mlst` | operator kanału `collect()` + proces `mergeres` (`exec:`) |
-| Wyniki pośrednie | `output/` i `log/` | katalog roboczy `work/` (ignorowany przez git) |
-| Analizowany zbiór | `Gordon_et_al_2017_raw_assemblies` (349 genomów) | `genomes_all` (100 genomów) |
-| Wyniki końcowe | `output/tree.newick`, `output/tree.png` | `output/tree.nwk`, `output/tree.png` |
-
 ## Szybkie uruchomienie
 
 **Snakemake** (w folderze `Snakemake/`):
